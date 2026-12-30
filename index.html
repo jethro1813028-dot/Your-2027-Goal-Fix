@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Your 2027 Goal</title>
+<meta name="claude:search" content="A New Year whiteboard where visitors pin sticky notes with their 2027 goals, shared publicly or kept private. Classic midnight and brass style with a countdown and fireworks, explained in English and Indonesian.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Lora&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#14213d;--brass:#d4af5a;--ivory:#f6efdc;--ink:#1d2433;--wine:#7b2335;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ivory);font:17px/1.6 Lora,Georgia,serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 48px}
+header{text-align:center}
+h1{font:800 clamp(2.4rem,9vw,4.8rem)/1.1 "Playfair Display",Georgia,serif;color:var(--brass);margin:12px 0}
+#count{font-size:1.15rem}
+.box{border:3px double var(--brass);padding:16px 20px;margin:24px 0}
+button{font:600 1rem "Playfair Display",Georgia,serif;cursor:pointer;border:2px solid var(--brass);border-radius:40px;padding:10px 20px;background:transparent;color:var(--brass);box-shadow:0 4px 0 #8a6d2b;transition:transform .12s,box-shadow .12s,background .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #8a6d2b}
+button:active{transform:translateY(4px);box-shadow:0 0 0 #8a6d2b}
+button.on,#pin{background:var(--brass);color:var(--ink)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:center}
+input,textarea{width:100%;font:inherit;padding:10px;background:var(--ivory);color:var(--ink);border:2px solid var(--brass);border-radius:6px;margin-bottom:8px}
+.sw{width:38px;height:38px;padding:0;background:var(--c)}
+.sw.on{background:var(--c);outline:3px solid #fff}
+#board{background:#fdfdfa;border:14px solid #8b5e34;outline:3px solid var(--brass);border-radius:8px;min-height:340px;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px;align-content:start;box-shadow:0 20px 40px #0008}
+.note{position:relative;background:var(--c);color:var(--ink);padding:24px 14px 12px;min-height:170px;box-shadow:3px 7px 10px #0003;transform:rotate(var(--r));display:flex;flex-direction:column;transition:transform .2s}
+.note:hover{transform:rotate(0) scale(1.05)}
+.note::before{content:"";position:absolute;top:6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--wine);box-shadow:1px 3px 3px #0006}
+.note p{font:600 1.5rem/1.2 Caveat,cursive;margin:0 0 auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.note small{margin-top:10px}
+.note button{box-shadow:none;border:0;color:var(--wine);padding:0;font-size:.85rem;text-decoration:underline;align-self:flex-start}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+body{background:linear-gradient(160deg,#4a148c,#ad1457 35%,#c2410c 65%,#00695c) fixed #4a148c;color:#fff}
+h1{background:linear-gradient(90deg,#ffe15a,#ff8fd0,#7ee8fa,#a8ff78,#ffe15a);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200%}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+.box{background:#1a0b3399;border-color:#ffe15a;border-radius:18px}
+button,button:hover,button:active{border-color:#fff;color:#fff}
+button{background:#5b2bd9;box-shadow:0 4px 0 #0006}
+button:hover{box-shadow:0 6px 0 #0006;filter:brightness(1.15)}
+#en{background:#1565c0}#id{background:#c62828}#pub{background:#00796b}#priv{background:#6a1b9a}
+.f{background:#ad1457}
+button.on,#pin{background:#ffe15a;color:#1d2433}
+#pin{border-color:#1d2433;color:#1d2433}
+.sw,.sw.on{background:var(--c)}
+.note button,.note button:hover,.note button:active{background:none;border:0;box-shadow:none;color:#7b1038;filter:none}
+#board{border:14px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ff5f6d,#ffc371,#47e891,#38b6ff,#b66dff) border-box;outline:0}
+
+.note.d0,.d0{background:radial-gradient(circle at 85% 15%,#ffe15a66,transparent 30%),linear-gradient(145deg,#2b1a6b,#6a1b9a);color:#fff}
+.note.d1,.d1{background:#fff6d8;color:#1d2433;border:5px double #a67c1f}
+.note.d2,.d2{background:linear-gradient(160deg,#ffd1e8,#ffd9a8);color:#4a1030;border-radius:4px 28px}
+.note::after{position:absolute;right:8px;bottom:6px;font-size:1.7rem}
+.d0::after{content:"🎆"}.d1::after{content:"🕛"}.d2::after{content:"🥂"}
+.note.d0 button{color:#ffe15a}
+.ds,.ds:hover,.ds:active{border-radius:10px;color:inherit;min-width:130px}
+.ds.d0,.ds.d0:hover{color:#fff}.ds.d1,.ds.d1:hover{color:#1d2433}.ds.d2,.ds.d2:hover{color:#4a1030}
+.ds.on{outline:4px solid #fff;outline-offset:2px}
+.ds.d0.on{background:linear-gradient(145deg,#2b1a6b,#6a1b9a);color:#fff}
+.ds.d1.on{background:#fff6d8}.ds.d2.on{background:linear-gradient(160deg,#ffd1e8,#ffd9a8)}
+main{max-width:1500px}
+#board{min-height:75vh}
+#ny{position:fixed;inset:0;z-index:20;display:grid;place-content:center;text-align:center;background:#0b0724}
+#ny[hidden]{display:none}
+#year{font:800 26vw/1 "Playfair Display",Georgia,serif;color:#ffe15a}
+#year.zoom{animation:zoom 2.8s ease-in forwards}#year.pop{animation:pop .7s ease-out}
+@keyframes zoom{from{transform:scale(.3)}to{transform:scale(1.5)}}
+@keyframes pop{from{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){#year.zoom,#year.pop{animation:none}}
+canvas{z-index:30}
+#year{position:relative;background:linear-gradient(90deg,#ffe15a,#ff8fd0,#7ee8fa,#a8ff78,#ffb366);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#stage{position:relative;display:grid;place-items:center;width:100vw;height:80vw;max-height:60vh}#stage>*{grid-area:1/1}
+#ring{transform:scaleY(.55)}#orbit{position:relative;width:0;height:0;animation:spin 1.2s linear infinite}#orbit[hidden]{display:none}
+#orbit i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:hsl(var(--a),100%,70%);box-shadow:0 0 10px 3px hsl(var(--a),100%,60%);transform:rotate(calc(var(--a)*1deg)) translateX(min(44vw,420px))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#orbit{display:none}}
+</style></head><body>
+<main>
+<header><h1>Your 2027 Goal</h1><div id="count" aria-live="off"></div></header>
+
+<p id="people" role="status" style="text-align:center;font-size:1.3rem"></p>
+<div class="row"><button class="f on" data-f="all">All notes</button><button class="f" data-f="mine">My notes</button></div>
+<div id="board"></div>
+<section class="box">
+<div class="row"><button id="named" class="who on">✏️ Use my name</button><button id="anon" class="who">🎭 Anonymous</button></div>
+<input id="name" maxlength="30" placeholder="Your name / Namamu (optional)" aria-label="Your name">
+<textarea id="text" rows="3" maxlength="160" placeholder="In 2027, I will… / Di tahun 2027, aku akan…" aria-label="Your 2027 goal"></textarea>
+<div class="row" id="colors" aria-label="Sticky note design"></div>
+<div class="row"><button id="pub" class="on">🌍 Public</button><button id="priv">🔒 Private</button></div>
+<div id="prevbox" hidden><p>Preview / Pratinjau:</p>
+<div style="max-width:240px;margin:0 auto 20px"><article class="note d0" id="prev"><p id="ptext"></p><small id="pname"></small></article></div>
+</div>
+<div class="row"><button id="pin" disabled>🎆 Pin my goal</button></div>
+<div id="msg" role="status">Opening the board…</div>
+</section>
+
+<section class="box">
+<div class="row"><button id="en" class="on">English</button><button id="id">Bahasa Indonesia</button></div>
+<div id="t-en"><p>This is a shared New Year whiteboard. Write your 2027 goals on a sticky note and pin it.</p><p><b>One note per person:</b> after you pin, you cannot pin another, so check your writing and choose Public or Private first.</p>
+<p><b>Public:</b> everyone who opens this board can read your note and the name you type.<br><b>Private:</b> only you can see it, in the same browser.</p>
+<p>Choose <b>Use my name</b> to show any name you like, or <b>Anonymous</b> to hide it on your note.</p><p>Only the board owner can remove notes.</p><p>Notes stay saved after you close the page. No login is needed.</p></div>
+<div id="t-id" lang="id" hidden><p>Ini adalah papan tulis Tahun Baru bersama. Tulis target 2027 kamu di sticky note, lalu tempelkan.</p><p><b>Satu catatan per orang:</b> setelah menempel, kamu tidak bisa menempel lagi, jadi periksa tulisanmu dan pilih Publik atau Pribadi dulu.</p>
+<p><b>Publik:</b> semua orang yang membuka papan ini bisa membaca catatan dan nama yang kamu tulis.<br><b>Pribadi:</b> hanya kamu yang bisa melihatnya, di browser yang sama.</p>
+<p>Pilih <b>Use my name</b> untuk memakai nama sesukamu, atau <b>Anonymous</b> untuk menyembunyikan nama di catatanmu.</p><p>Hanya pemilik papan yang bisa menghapus catatan.</p><p>Catatan tetap tersimpan setelah halaman ditutup. Tidak perlu login.</p></div>
+</section>
+
+
+</main>
+<div id="ny" hidden><div id="stage"><div id="ring"><div id="orbit"></div></div><div id="year" aria-live="polite"></div></div><p>Tap to close · Ketuk untuk menutup</p></div>
+<canvas id="fx"></canvas>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+let design=0,owner=false,secret=false,filter="all",db,uid,pub=[],priv=[],ready=0,busy=false;
+["🎆 Fireworks","🕛 Midnight","🥂 Cheers"].forEach((t,i)=>{const b=document.createElement("button");b.className="ds d"+i+(i?"":" on");b.textContent=t;b.onclick=()=>{design=i;pick(b,".ds")};$("colors").append(b)});
+function pick(b,s){document.querySelectorAll(s).forEach(x=>x.classList.toggle("on",x===b))}
+for(const l of["en","id"])$(l).onclick=()=>{$("t-en").hidden=l!=="en";$("t-id").hidden=l!=="id";pick($(l),"#en,#id")};
+$("pub").onclick=()=>{secret=false;pick($("pub"),"#pub,#priv")};
+$("priv").onclick=()=>{secret=true;pick($("priv"),"#pub,#priv")};
+document.querySelectorAll(".f").forEach(b=>b.onclick=()=>{filter=b.dataset.f;pick(b,".f");draw()});
+
+let anon=false;
+$("named").onclick=()=>{anon=false;$("name").hidden=false;pick($("named"),".who")};
+$("anon").onclick=()=>{anon=true;$("name").hidden=true;pick($("anon"),".who")};
+function tick(){const s=Math.floor((new Date(2027,0,1)-Date.now())/1000);
+if(tick.p>0&&s<=0)show();tick.p=s;
+$("count").textContent=s>0?`${Math.floor(s/86400)} days ${Math.floor(s/3600)%24} h ${Math.floor(s/60)%60} m ${s%60} s until 2027`:"Happy New Year 2027! Selamat Tahun Baru!"}
+tick();setInterval(tick,1000);
+
+let folk=[];
+function count(){if(ready!==3)return;const n=new Set([...folk,...pub.filter(d=>d.notes.length).map(d=>d.id),...(priv.length?[uid]:[])]).size;$("people").textContent=`👥 ${n} ${n===1?"person has":"people have"} pinned a note · ${n} orang sudah menempel`}
+function preview(){$("prevbox").hidden=!$("text").value.trim();$("prev").className="note d"+design;$("ptext").textContent=$("text").value.trim()||"Your goal appears here…";$("pname").textContent=(secret?"🔒 Private, ":"")+((anon?"":$("name").value.trim())||"Anonymous")}
+document.addEventListener("input",preview);document.addEventListener("click",preview);
+function draw(){
+count();
+if(ready===3&&!busy){const done=mineNotes().length+priv.length>0;$("pin").disabled=done;$("pin").textContent=done?"✅ Goal already pinned":"🎆 Pin my goal"}
+let list=[...pub.flatMap(d=>d.notes.map(n=>({...n,by:d.id,mine:d.id===uid}))),...priv.map(n=>({...n,mine:true,secret:true}))];
+if(filter==="mine")list=list.filter(n=>n.mine);
+list.sort((a,b)=>b.t-a.t);
+if(!list.length)list=[{text:"Read 12 books",name:"Example",k:0},{text:"Menabung untuk liburan keluarga",name:"Contoh",k:1},{text:"Exercise 3 times a week",name:"Example",k:2}];
+$("board").replaceChildren(...list.map((n,i)=>{const d=document.createElement("article");d.className="note d"+([0,1,2].includes(n.k)?n.k:1);d.style.setProperty("--r",[-2,1.5,-1,2][i%4]+"deg");
+const p=document.createElement("p"),s=document.createElement("small");p.textContent=n.text;s.textContent=(n.secret?"🔒 Private, ":"")+(n.name||"Anonymous");d.append(p,s);
+if(owner&&n.mine!==undefined){const x=document.createElement("button");x.textContent="Remove";x.onclick=()=>{if(x.textContent==="Remove"){x.textContent="Tap again to remove";return}remove(n)};d.append(x)}
+return d}))}
+
+const mineNotes=()=>pub.find(d=>d.id===uid)?.notes||[];
+async function save(job){if(busy)return false;busy=true;$("pin").disabled=true;
+try{await job();return true}catch(e){$("msg").textContent="Not saved. You may not have permission to contribute; ask the board owner.";return false}
+finally{busy=false;$("pin").disabled=false;draw()}}
+function remove(n){save(()=>db.batch().delete(db.collection("notes").doc(n.by)).delete(db.collection("people").doc(n.by)).commit())}
+
+$("pin").onclick=async()=>{const text=$("text").value.trim();
+if(!text){$("msg").textContent="Write a goal first. Tulis targetmu dulu.";$("text").focus();return}
+const n={id:"n"+Date.now(),t:Date.now(),text,name:anon?"":$("name").value.trim(),k:design};
+if(mineNotes().length||priv.length){$("msg").textContent="You already pinned your note. Kamu sudah menempel catatan.";return}
+if(await save(()=>db.batch().set(db.collection("notes").doc(uid),{...n,secret}).set(db.collection("people").doc(uid),{}).commit())){$("text").value="";preview();$("msg").textContent="Pinned! Semoga tercapai! 🎉";chime();boom();filter="all";pick(document.querySelector('.f[data-f="all"]'),".f");draw();$("people").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}};
+
+let timers=[];
+for(let i=0;i<12;i++){const d=document.createElement("i");d.style.setProperty("--a",i*30);$("orbit").append(d)}
+function show(){const y=$("year");timers.forEach(clearTimeout);$("ny").hidden=false;y.className="";void y.offsetWidth;y.textContent="2026";y.className="zoom";$("orbit").hidden=false;
+timers=[setTimeout(()=>{$("orbit").hidden=true;boom();chime();y.textContent="2027";y.className="pop"},2800),setTimeout(()=>{boom();chime()},4300),setTimeout(boom,5800),setTimeout(()=>$("ny").hidden=true,8500)]}
+$("ny").onclick=()=>{timers.forEach(clearTimeout);$("ny").hidden=true};
+const play=document.createElement("button");play.textContent="▶ Preview New Year show";play.onclick=show;document.querySelector("header").append(" ",play);
+function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const c=$("fx"),g=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+let ps=[];for(let k=0;k<4;k++){const x=c.width*(.15+Math.random()*.7),y=c.height*(.15+Math.random()*.4),h=Math.random()*360;const n=innerWidth<600?20:40;for(let i=0;i<n;i++){const a=i/n*6.283,v=2+Math.random()*4;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,h})}}
+let f=0;(function run(){g.clearRect(0,0,c.width,c.height);if(++f>80)return;for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.07;g.fillStyle=`hsla(${p.h},90%,65%,${1-f/80})`;g.fillRect(p.x,p.y,4,4)}requestAnimationFrame(run)})()}
+
+let ac,sound=true;
+function tone(freq,delay,len,type){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch(e){}}
+function chime(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.1+i*.11,.5,"triangle"))}
+const mute=document.createElement("button");mute.textContent="🔊 Sound on";mute.onclick=()=>{sound=!sound;mute.textContent=sound?"🔊 Sound on":"🔇 Sound off"};document.querySelector("header").append(mute);
+document.addEventListener("click",e=>{if(e.target.closest("button"))tone(660,0,.09,"sine")});
+preview();draw();
+const fail=()=>{$("msg").textContent="The board could not connect. Coba muat ulang halaman."};
+try{
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth();db=firebase.firestore();
+const opt={includeMetadataChanges:true};let started=false;
+const open=(bit,s)=>{if(!s.metadata.fromCache)ready|=bit;if(ready===3&&$("msg").textContent==="Opening the board…")$("msg").textContent="";draw()};
+auth.onAuthStateChanged(user=>{
+if(!user){auth.signInAnonymously().catch(fail);return}
+if(started)return;started=true;uid=user.uid;owner=!!user.email;
+db.collection("notes").where("secret","==",false).onSnapshot(opt,s=>{pub=s.docs.map(d=>({id:d.id,notes:[d.data()]}));open(1,s)},fail);
+db.collection("notes").doc(uid).onSnapshot(opt,d=>{priv=d.exists&&d.data().secret?[{...d.data(),by:uid}]:[];open(2,d)},fail);
+db.collection("people").onSnapshot(s=>{folk=s.docs.map(d=>d.id);count()},fail);
+if(location.hash==="#admin"&&!owner){const e=prompt("Owner email"),p=e&&prompt("Password");if(p)auth.signInWithEmailAndPassword(e,p).then(()=>location.reload()).catch(()=>alert("Wrong email or password"))}
+});
+}catch(e){fail()}
+</script></body></html>

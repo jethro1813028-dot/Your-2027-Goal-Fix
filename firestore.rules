@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /people/{user} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == user
+        && request.resource.data.keys().size() == 0
+        && existsAfter(/databases/$(database)/documents/notes/$(user));
+      allow delete: if request.auth != null && request.auth.uid == "PASTE_OWNER_UID";
+    }
+    match /notes/{user} {
+      function isOwner() { return request.auth != null && request.auth.uid == "PASTE_OWNER_UID"; }
+      allow read: if request.auth != null && (request.auth.uid == user || resource.data.secret == false);
+      // create only, so one note per visitor and no editing
+      allow create: if request.auth != null && request.auth.uid == user
+        && request.resource.data.keys().hasOnly(['id','t','text','name','k','secret'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 160
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30
+        && request.resource.data.k in [0,1,2]
+        && request.resource.data.t is int
+        && request.resource.data.secret is bool
+        && existsAfter(/databases/$(database)/documents/people/$(user));
+      allow delete: if isOwner();
+    }
+  }
+}
